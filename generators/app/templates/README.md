@@ -58,6 +58,25 @@ Note that HTML page still loads the UI5 framework from the relative URL `resourc
 
 (When using yarn, do `yarn build` and `yarn start:dist` instead.)
 
+## Test the Library
+
+To run all tests, do:
+
+```sh
+npm test
+```
+
+This includes linting and running the QUnit tests headless with code coverage, using [ui5-test-runner](https://www.npmjs.com/package/ui5-test-runner). It starts its own server with code instrumentation on port 8081 (`npm run start-coverage`), so it does not interfere with a development server you may have running via `npm start`. After the tests have completed, the task ends, so this can be used for automated tests in a continuous integration scenario. The coverage report can be found in `coverage/lcov-report/index.html`, the test report in `report/report.html`.
+
+The tests are executed in a Chrome browser controlled by [puppeteer](https://pptr.dev/). As this project disables npm install scripts (see `.npmrc`), the browser is not downloaded during `npm install`, but by the `test-browser` script, which is run automatically before the tests (it does nothing when the browser is already present).
+
+To run the tests against an already running server, use:
+
+- `npm run test-runner` while `npm start` is running (without coverage)
+- `npm run test-runner-coverage` while `npm run start-coverage` is running (with coverage)
+
+To run the tests interactively in your browser, use `npm run testsuite`.
+
 ## Check the Code
 
 Do the following to run a TypeScript check:
@@ -66,7 +85,7 @@ Do the following to run a TypeScript check:
 npm run ts-typecheck
 ```
 
-This checks the libraries code for any type errors (but will also complain in case of fundamental syntax issues which break the parsing).
+Before checking, it (re-)generates the TypeScript interfaces for the control API methods (`*.gen.d.ts` files, see `npm run build:ts-interfaces`), which are otherwise only generated while `npm start` is running. This checks the libraries code for any type errors (but will also complain in case of fundamental syntax issues which break the parsing).
 
 To lint the TypeScript code, do:
 
